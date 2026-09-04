@@ -208,7 +208,7 @@ setup_sddm() {
     # theme.conf do sistema
     sudo tee /etc/sddm.conf.d/theme.conf > /dev/null << 'SDDMCONF'
 [General]
-DisplayServer=wayland
+DisplayServer=x11
 
 [Theme]
 Current=catppuccin-mocha-teal

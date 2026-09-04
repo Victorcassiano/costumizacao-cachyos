@@ -93,6 +93,17 @@ cat /etc/sddm.conf.d/theme.conf
 sudo systemctl restart sddm
 ```
 
+### SDDM mostra duas telas de login (duplo login)
+O script já configura `DisplayServer=x11` para evitar este problema. Se ainda ocorrer:
+```bash
+# Verificar se DisplayServer=x11
+cat /etc/sddm.conf.d/theme.conf
+
+# Se estiver como wayland, corrija:
+sudo sed -i 's/DisplayServer=wayland/DisplayServer=x11/' /etc/sddm.conf.d/theme.conf
+sudo systemctl restart sddm
+```
+
 ### Ícones não aparecem no launcher
 ```bash
 # Rebuild do cache de ícones
